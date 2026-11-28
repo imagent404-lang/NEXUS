@@ -189,7 +189,7 @@ class FastActionExecutor(
         val started = if (svc != null) svc.openPackage(entry.packageName, entry.activity) else startLaunchIntent(entry.packageName)
         if (!started) return Result(true, false, "I couldn't open ${entry.label}.", entry, how)
         if (svc == null) {
-            return Result(true, false, "I tried to open ${entry.label}. Turn on phone control in Jarvis so I can open apps reliably.", entry, how)
+            return Result(true, false, "I tried to open ${entry.label}. Turn on phone control in NEXUS so I can open apps reliably.", entry, how)
         }
         val shown = svc.waitForForeground(entry.packageName, FOREGROUND_WAIT_MS)
         val msg = if (shown) "Opened ${entry.label}." else "I asked Android to open ${entry.label}, but I couldn't confirm it came to the front."
@@ -218,7 +218,7 @@ class FastActionExecutor(
     }
 
     private inline fun withPhoneControl(block: (JarvisAccessibilityService) -> Result): Result {
-        val svc = a11y ?: return Result(true, false, "Please turn on phone control in the Jarvis app first.")
+        val svc = a11y ?: return Result(true, false, "Please turn on phone control in the NEXUS app first.")
         return block(svc)
     }
 
@@ -341,7 +341,7 @@ class FastActionExecutor(
         val intent = Intent(AlarmClock.ACTION_SET_ALARM)
             .putExtra(AlarmClock.EXTRA_HOUR, cmd.hour)
             .putExtra(AlarmClock.EXTRA_MINUTES, cmd.minute)
-            .putExtra(AlarmClock.EXTRA_MESSAGE, "Jarvis")
+            .putExtra(AlarmClock.EXTRA_MESSAGE, "NEXUS")
             .putExtra(AlarmClock.EXTRA_SKIP_UI, true)
         val ok = startIntent(intent)
         val h12 = if (cmd.hour % 12 == 0) 12 else cmd.hour % 12
@@ -352,7 +352,7 @@ class FastActionExecutor(
     private fun setTimer(cmd: FastCommand.SetTimer): Result {
         val intent = Intent(AlarmClock.ACTION_SET_TIMER)
             .putExtra(AlarmClock.EXTRA_LENGTH, cmd.seconds)
-            .putExtra(AlarmClock.EXTRA_MESSAGE, "Jarvis")
+            .putExtra(AlarmClock.EXTRA_MESSAGE, "NEXUS")
             .putExtra(AlarmClock.EXTRA_SKIP_UI, true)
         val ok = startIntent(intent)
         val minutes = cmd.seconds / 60
@@ -373,7 +373,7 @@ class FastActionExecutor(
      */
     private fun playYouTube(rawQuery: String, recordStep: (String) -> Unit, canAct: () -> Boolean): Result {
         val query = YouTubeAction.cleanQuery(rawQuery)
-        val svc = a11y ?: return Result(true, false, "Please turn on phone control in the Jarvis app first.")
+        val svc = a11y ?: return Result(true, false, "Please turn on phone control in the NEXUS app first.")
         val installed = installedApps().any { it.packageName == YouTubeAction.packageName }
         if (!installed) {
             val url = "https://www.youtube.com/results?search_query=" + URLEncoder.encode(query, "UTF-8")
@@ -561,7 +561,7 @@ class FastActionExecutor(
                 val items = store.all()
                 if (items.isEmpty()) Result(true, true, "I haven't saved anything yet.")
                 else Result(true, true, "I remember ${items.size} ${if (items.size == 1) "thing" else "things"}. " +
-                    "The latest: ${items.take(3).joinToString("; ") { it.title }}. Open Memories in Jarvis to see or change them.")
+                    "The latest: ${items.take(3).joinToString("; ") { it.title }}. Open Memories in NEXUS to see or change them.")
             }
         }
     }

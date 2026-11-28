@@ -65,12 +65,12 @@ class PhoneAgent(
                 conversation.joinToString("\n") { (asked, replied) -> "- The person asked: \"$asked\". You replied: \"$replied\"" } +
                 "\nUse this only to understand what the new request refers to. Don't redo earlier tasks.\n\n"
         val a11y = JarvisAccessibilityService.instance
-            ?: return AgentResult(false, "I can't control the phone yet. Please turn on phone control in the Jarvis app.")
+            ?: return AgentResult(false, "I can't control the phone yet. Please turn on phone control in the NEXUS app.")
         val models = gate.plan(task, TaskKind.AGENT)
         if (models.isEmpty()) {
             return AgentResult(
                 false,
-                if (settings.modelsInOrder().isEmpty()) "No AI model is set up yet. Add one on the Models page in the Jarvis app."
+                if (settings.modelsInOrder().isEmpty()) "No AI model is set up yet. Add one on the Models page in the NEXUS app."
                 else "None of your models can be used in ${settings.aiMode.name.lowercase()} mode.",
             )
         }
